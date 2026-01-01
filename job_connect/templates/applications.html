@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Applications</h2>
+<ul class="list-group">
+{% for app in applications %}
+<li class="list-group-item">{{ app.job.title }} - {{ app.status }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

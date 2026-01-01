@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Available Jobs</h2>
+
+<!-- SEARCH FORM -->
+<form method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Search jobs...">
+        <button class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<!-- JOB LIST -->
+{% for job in jobs %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h4 class="card-title">{{ job.title }}</h4>
+
+        <p class="card-text">
+            <strong>Company:</strong> {{ job.company }} <br>
+            <strong>Location:</strong> {{ job.location }} <br>
+            <strong>Description:</strong> {{ job.description }}
+        </p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'apply_job' job.id %}"
+               class="btn btn-success"
+               onclick="return showAlert();">
+                Apply
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-warning">
+                Login to Apply
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<p>No jobs found.</p>
+{% endfor %}
+
+<!-- ALERT SCRIPT -->
+<script>
+    function showAlert() {
+        alert("Applied successfully");
+        return true;  // continue to Django apply URL
+    }
+</script>
+
+{% endblock %}
